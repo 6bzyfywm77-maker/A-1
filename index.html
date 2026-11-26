@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="uz"><head><meta charset="utf-8"><title>Begegnungen A1+ — Deutsch Lug‘at</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 :root{--bg:#CCD0CF;--grad:linear-gradient(180deg,#e4e7e6 0%,#CCD0CF 45%,#9BA8AB 100%);--c:rgba(255,255,255,.62);--t:#06141B;--m:#4A5C6A;--a:#253745;--ab:#fff;--g:#2f6f60;--r:#a33a34;--b:rgba(37,55,69,.16);--sh:0 10px 30px rgba(6,20,27,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#06141B;--grad:linear-gradient(180deg,#06141B 0%,#11212D 55%,#253745 100%);--c:rgba(17,33,45,.78);--t:#CCD0CF;--m:#9BA8AB;--a:#9BA8AB;--ab:#06141B;--g:#86bfae;--r:#e0948d;--b:rgba(155,168,171,.18);--sh:0 12px 34px rgba(0,0,0,.45)}}
@@ -135,6 +135,7 @@ td{padding:7px 10px 7px 0}
 
 .card .tag{margin-top:5px}
 @media(max-width:520px){nav button{min-width:73px;font-size:10px;padding:9px 3px}}
+html,body{touch-action:pan-x pan-y;-ms-touch-action:pan-x pan-y}
 </style></head><body><main id="app"></main>
 <nav id="nav"></nav>
 <script>
@@ -657,5 +658,10 @@ const q=Q.t[Q.i];return`<h1>${Q.i+1}/${Q.t.length}</h1><div class="card"><div cl
 (Q.r?`<div class="card">${Q.r==q.a?"✅ To‘g‘ri!":"❌ To‘g‘ri javob: <b>"+q.a+"</b>"}<div class="mu">${q.w.ex} — ${q.w.exu}</div></div><button class="b" onclick="Q.i++;Q.r=null;Q.t[Q.i]&&Q.t[Q.i].au&&say(Q.t[Q.i].a);render()">Keyingisi →</button>`:"")}
 function ans(v){const q=Q.t[Q.i];if(Q.r)return;v=v.trim();const ok=v.toLowerCase()==q.a.toLowerCase();Q.r=ok?q.a:(v||"—");if(ok)Q.s++;else Q.wr.push(q);grade(q.w,ok);render()}
 function list(){const l=pool();return`<h1>Lug‘at</h1><input placeholder="Nemis yoki o‘zbekcha qidiring…" value="${(F.q||"").replace(/"/g,"")}" oninput="F.q=this.value;const p=this.selectionStart;render();const i=document.querySelector('input');i.focus();i.setSelectionRange(p,p)">${filt()}<div class="mu">${l.length} ta so‘z</div>`+l.map(w=>`<div class="card"><b>${nm(w)}</b> <span class="mu">${w.pl?"· die "+w.pl:""}</span> — ${w.uz} <button class="o" style="padding:2px 8px" onclick="say('${w.de}')">🔊</button> <span onclick="S.bm[${w.id}]=!S.bm[${w.id}];sv();render()">${S.bm[w.id]?"⭐":"☆"}</span><div class="mu"><span class="tag">${PN[w.pos]}</span><span class="tag">${SN[st(w)]}</span>${w.ex}</div></div>`).join("")}
+// Mobil qurilmalarda sahifani pinch-zoom orqali kattalashtirish/kichraytirishni cheklash
+document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, {passive:false});
+document.addEventListener('gestureend', function(e){ e.preventDefault(); }, {passive:false});
+
 init();
 </script></body></html>
